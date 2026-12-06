@@ -125,9 +125,11 @@ nav button.on{color:#fff}nav button.on svg{transform:translateY(-2px) scale(1.12
 .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
 @keyframes tp{30%{transform:translateY(-6px);opacity:1}0%,60%,100%{opacity:.4}}
 @keyframes pop{from{opacity:0;transform:translateY(10px) scale(.94)}}
-#chips{display:flex;gap:8px;overflow-x:auto;padding:12px 18px 16px;scrollbar-width:none}
+#sug{padding:10px 18px 4px;font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--mut);border-top:1px solid var(--gb)}
+#chips{display:flex;flex-wrap:wrap;gap:8px;padding:6px 18px 16px}
 #chips::-webkit-scrollbar{display:none}
-#chips button{flex:none;border:1px solid rgba(243,107,33,.55);background:rgba(243,107,33,.1);color:#FFB27A;border-radius:20px;padding:10px 14px;font-size:14px;font-weight:600;font-family:inherit}
+#chips button{border:1px solid rgba(243,107,33,.55);background:rgba(243,107,33,.1);color:#FFB27A;border-radius:18px;padding:9px 13px;font-size:14px;font-weight:600;font-family:inherit;transition:opacity .3s}
+#chips button.used{opacity:.45;border-color:var(--gb);color:var(--mut);background:none}
 #toast{position:absolute;z-index:7;left:50%;top:calc(var(--st) + 12px);transform:translate(-50%,-90px);display:flex;align-items:center;gap:10px;background:rgba(20,18,36,.9);border:1px solid var(--gb);padding:12px 18px;border-radius:22px;font-size:14px;font-weight:600;transition:transform .5s var(--spring);pointer-events:none;white-space:nowrap;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 10px 30px rgba(0,0,0,.5)}
 #toast.show{transform:translate(-50%,0)}
 /* intro */
@@ -216,7 +218,7 @@ nav button.on{color:#fff}nav button.on svg{transform:translateY(-2px) scale(1.12
  </nav>
  <div id="sheet"><div id="chat"><div class="grab"></div>
   <div class="ch"><div class="av"><span>S</span></div><div><b style="font-size:17px">Sole</b><small><i class="dot"></i>En línea · respuestas de demostración</small></div></div>
-  <div id="msgs"></div><div id="chips"></div></div></div>
+  <div id="msgs"></div><div id="sug">Toca una pregunta</div><div id="chips"></div></div></div>
  <div id="toast"></div>
 </div>
 <script>
@@ -262,7 +264,7 @@ const QA=[
 const msgs=$('#msgs'),chips=$('#chips');
 function add(txt,who){const m=document.createElement('div');m.className='m '+who;m.textContent=txt;msgs.appendChild(m);msgs.scrollTo({top:1e5,behavior:'smooth'});return m}
 function ask(i){vib();add(QA[i][0],'u');const ty=document.createElement('div');ty.className='m s typing';ty.innerHTML='<i></i><i></i><i></i>';setTimeout(()=>{msgs.appendChild(ty);msgs.scrollTo({top:1e5,behavior:'smooth'})},250);setTimeout(()=>{ty.remove();add(QA[i][1],'s')},1300)}
-QA.forEach((q,i)=>{const b=document.createElement('button');b.className='press';b.textContent=q[0];b.onclick=()=>ask(i);chips.appendChild(b)});
+QA.forEach((q,i)=>{const b=document.createElement('button');b.className='press';b.textContent=q[0];b.onclick=()=>{b.classList.add('used');ask(i)};chips.appendChild(b)});
 let greeted=0;function openChat(i){vib();$('#sheet').classList.add('open');if(!greeted){greeted=1;setTimeout(()=>add('¡Hola, Lucía! Soy Sole ✨ Pregúntame lo que quieras de tu coche, tu carga o tu factura.','s'),350)}if(i!==undefined)setTimeout(()=>ask(i),700)}
 $('#fab').onclick=()=>openChat();$$('[data-ask]').forEach(b=>b.onclick=()=>openChat(+b.dataset.ask));
 const close=()=>{$('#sheet').classList.remove('open');$('#chat').style.transform=''};
