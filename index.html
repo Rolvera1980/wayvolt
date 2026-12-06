@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#18152D">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Wayvolt">
+<meta name="robots" content="noindex">
+<title>Wayvolt · prototipo académico</title>
+<style>
+:root{--or:#F36B21;--nv:#18152D;--gr:#5C5A66;--cr:#FFF7F0;--rd:#E83A3A;--mo:#7D3C98;--vd:#2AA876;--nt:#8E8999;--bd:#E3DFE8;
+--st:env(safe-area-inset-top);--sb:env(safe-area-inset-bottom)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:var(--nv)}
+body{font-family:Arial,Helvetica,sans-serif;color:var(--nv);-webkit-user-select:none;user-select:none;-webkit-font-smoothing:antialiased}
+#app{position:fixed;inset:0;display:flex;flex-direction:column;max-width:480px;margin:0 auto;background:var(--cr);height:100dvh}
+header{background:var(--nv);color:#fff;padding:calc(var(--st) + 12px) 18px 14px}
+header .top{display:flex;justify-content:space-between;align-items:center}
+header h1{font-size:20px;letter-spacing:.3px}
+header h1 b{color:var(--or)}
+.demo{font-size:10px;background:var(--or);color:#fff;border-radius:10px;padding:3px 8px;font-weight:bold}
+header p{font-size:13px;color:#cfcbe0;margin-top:4px}
+#track{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth}
+#track::-webkit-scrollbar{display:none}
+section{min-width:100%;scroll-snap-align:start;overflow-y:auto;padding:16px 16px 110px;-webkit-overflow-scrolling:touch}
+h2{font-size:22px;margin-bottom:4px}
+.sub{color:var(--gr);font-size:14px;margin-bottom:14px}
+.card{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 1px 3px rgba(24,21,45,.05)}
+.k{font-size:12px;color:var(--nt);text-transform:uppercase;letter-spacing:.6px}
+.big{font-size:34px;font-weight:bold;margin:4px 0}
+.big small{font-size:15px;color:var(--gr);font-weight:normal}
+.row{display:flex;gap:10px}.row>.card{flex:1}
+.cmp{display:flex;align-items:flex-end;gap:14px;height:120px;margin-top:10px}
+.bar{flex:1;border-radius:10px 10px 4px 4px;display:flex;align-items:flex-start;justify-content:center;color:#fff;font-weight:bold;font-size:14px;padding-top:8px;transition:height .8s}
+.lbl{display:flex;gap:14px;font-size:12px;color:var(--gr);margin-top:6px}.lbl span{flex:1;text-align:center}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:15px;font-size:16px;font-weight:bold;background:var(--or);color:#fff;margin-top:6px}
+.btn.sec{background:#fff;color:var(--nv);border:1px solid var(--bd)}
+.btn:active{transform:scale(.98)}
+.pill{display:inline-block;font-size:12px;padding:4px 10px;border-radius:12px;background:#E9F7F1;color:var(--vd);font-weight:bold}
+.pill.o{background:#FDEBDF;color:var(--or)}.pill.m{background:#F1E7F5;color:var(--mo)}
+.batt{height:16px;background:var(--bd);border-radius:8px;overflow:hidden;margin:10px 0 6px}
+.batt i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--vd),#5fd3a3);border-radius:8px;transition:width 1.2s}
+.hours{display:flex;gap:3px;align-items:flex-end;height:70px;margin-top:10px}
+.hours i{flex:1;border-radius:3px;background:var(--bd)}.hours i.on{background:var(--vd)}
+.hl{display:flex;justify-content:space-between;font-size:11px;color:var(--nt);margin-top:4px}
+.sw{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--bd)}
+.sw:last-child{border:0}.sw b{display:block;font-size:15px}.sw span{font-size:12px;color:var(--gr)}
+.tg{width:50px;height:30px;border-radius:15px;background:var(--bd);position:relative;flex:none;transition:.25s}
+.tg::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:.25s}
+.tg.on{background:var(--vd)}.tg.on::after{left:23px}
+.li{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed var(--bd);font-size:15px}.li:last-child{border:0}
+.fut{background:linear-gradient(160deg,var(--mo),var(--nv));color:#fff;border:0}
+.fut .k{color:#d9c7e6}
+.note{font-size:11px;color:var(--nt);text-align:center;margin-top:10px}
+nav{position:absolute;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--bd);display:flex;padding:6px 4px calc(var(--sb) + 6px)}
+nav button{flex:1;border:0;background:none;font-size:10px;color:var(--nt);display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 0;font-family:inherit}
+nav button .ic{font-size:21px;filter:grayscale(1);opacity:.6}
+nav button.on{color:var(--or);font-weight:bold}nav button.on .ic{filter:none;opacity:1}
+#fab{position:absolute;right:16px;bottom:calc(var(--sb) + 76px);width:60px;height:60px;border-radius:50%;border:0;background:var(--or);color:#fff;font-size:26px;box-shadow:0 6px 18px rgba(243,107,33,.45);animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 6px 18px rgba(243,107,33,.45)}50%{box-shadow:0 6px 28px rgba(243,107,33,.8)}}
+#sheet{position:absolute;inset:0;background:rgba(24,21,45,.45);opacity:0;pointer-events:none;transition:.25s}
+#sheet.open{opacity:1;pointer-events:auto}
+#chat{position:absolute;left:0;right:0;bottom:0;height:78%;background:var(--cr);border-radius:22px 22px 0 0;transform:translateY(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;padding-bottom:var(--sb)}
+#sheet.open #chat{transform:none}
+.grab{width:40px;height:5px;border-radius:3px;background:var(--bd);margin:8px auto}
+.ch{display:flex;align-items:center;gap:10px;padding:4px 16px 10px;border-bottom:1px solid var(--bd)}
+.av{width:38px;height:38px;border-radius:50%;background:var(--or);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold}
+.ch small{display:block;color:var(--gr);font-size:12px}
+#msgs{flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.m{max-width:82%;padding:10px 13px;border-radius:16px;font-size:15px;line-height:1.35;animation:in .25s}
+.m.s{background:#fff;border:1px solid var(--bd);border-bottom-left-radius:4px}
+.m.u{background:var(--nv);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.typing{color:var(--nt);font-size:13px}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+#chips{display:flex;gap:8px;overflow-x:auto;padding:10px 16px 14px;scrollbar-width:none}
+#chips button{flex:none;border:1px solid var(--or);background:#fff;color:var(--or);border-radius:18px;padding:9px 13px;font-size:14px;font-family:inherit}
+#toast{position:absolute;left:50%;top:calc(var(--st) + 70px);transform:translate(-50%,-20px);background:var(--nv);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:.3s;pointer-events:none;white-space:nowrap}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#intro{position:absolute;inset:0;background:var(--nv);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:32px;z-index:5;transition:opacity .4s}
+#intro h1{font-size:40px}#intro h1 b{color:var(--or)}
+#intro p{color:#cfcbe0;margin:12px 0 26px;font-size:16px;line-height:1.4}
+#intro .disc{font-size:12px;color:var(--nt);margin-top:18px;line-height:1.4}
+</style>
+</head>
+<body>
+<div id="app">
+ <div id="intro">
+  <h1>Way<b>volt</b></h1>
+  <p>Tu coche, tu carga y tu luz en Waylet. Sole te lo explica.</p>
+  <button class="btn" id="go">Empezar</button>
+  <p class="disc">Prototipo académico del equipo Repsol 1 · DIBEX 57 (ISDI). No es una app de Repsol. Todos los datos son ficticios y no se guarda nada.</p>
+ </div>
+ <header><div class="top"><h1>Way<b>volt</b></h1><span class="demo">DEMO · DATOS FICTICIOS</span></div><p id="hello">Hola, Lucía</p></header>
+ <div id="track">
+  <section id="s0">
+   <h2>Mi coche</h2><p class="sub">¿Te compensa el enchufable con tus km reales?</p>
+   <div class="card"><span class="k">Tus km del último año (ejemplo)</span><div class="big">14.200 <small>km</small></div><span class="pill o">Sacado de tus repostajes en Waylet</span></div>
+   <div class="card"><span class="k">Coste por km (ejemplo)</span>
+    <div class="cmp"><div class="bar" style="background:var(--gr);height:0" data-h="100%">0,09 €</div><div class="bar" style="background:var(--vd);height:0" data-h="38%">0,03 €</div></div>
+    <div class="lbl"><span>Tu coche hoy</span><span>Enchufable + Wayvolt</span></div></div>
+   <div class="card"><span class="k">Ayuda por el certificado (CAE)</span><div class="big">1.000 <small>€ · ejemplo</small></div><p class="sub" style="margin:0">Repsol lo tramita y lo cobras el día de la compra.</p></div>
+   <button class="btn" data-ask="0">Pregúntale a Sole</button>
+  </section>
+  <section id="s1">
+   <h2>Mi carga</h2><p class="sub">Tú pones la hora de salida; Wayvolt carga cuando la luz es más barata.</p>
+   <div class="card"><span class="k">Batería ahora</span><div class="big"><span id="pct">0</span> <small>%</small></div><div class="batt"><i id="bt"></i></div><span class="pill">Lista a las 7:30 · objetivo 80 %</span></div>
+   <div class="card"><span class="k">Esta noche carga en estas horas</span><div class="hours" id="hrs"></div><div class="hl"><span>20 h</span><span>00 h</span><span>04 h</span><span>08 h</span></div></div>
+   <div class="card"><div class="sw"><div><b>Carga inteligente</b><span>Mínimo garantizado: 40 %</span></div><div class="tg on" data-t="Carga inteligente"></div></div></div>
+   <button class="btn sec" id="now">Cargar ahora</button>
+  </section>
+  <section id="s2">
+   <h2>Mi mes</h2><p class="sub">Noviembre · todo en un extracto</p>
+   <div class="row"><div class="card"><span class="k">Coste por km</span><div class="big" style="font-size:28px">0,031 €</div></div><div class="card"><span class="k">Ahorro</span><div class="big" style="font-size:28px;color:var(--vd)">−38 €</div></div></div>
+   <div class="card"><span class="k">Extracto (ejemplo)</span>
+    <div class="li"><span>🔌 Carga en casa · 62 kWh</span><b>8,70 €</b></div>
+    <div class="li"><span>⚡ Carga rápida en estación</span><b>11,40 €</b></div>
+    <div class="li"><span>💡 Resto de la luz de casa</span><b>41,20 €</b></div>
+    <div class="li"><span>⛽ Repostajes</span><b>0,00 €</b></div>
+    <div class="li"><span><b>Total</b></span><b>61,30 €</b></div></div>
+   <button class="btn sec" data-ask="1">¿Por qué pago esto? Pregunta a Sole</button>
+  </section>
+  <section id="s3">
+   <h2>Permisos</h2><p class="sub">Tus datos solo se usan si tú lo dices. Puedes quitar el permiso cuando quieras.</p>
+   <div class="card">
+    <div class="sw"><div><b>Km y repostajes de Waylet</b><span>Para simular tu coste real</span></div><div class="tg on" data-t="Km y repostajes"></div></div>
+    <div class="sw"><div><b>Datos de tu coche</b><span>Batería y estado de carga</span></div><div class="tg on" data-t="Datos del coche"></div></div>
+    <div class="sw"><div><b>Consumo de casa</b><span>Para optimizar la carga</span></div><div class="tg" data-t="Consumo de casa"></div></div>
+    <div class="sw"><div><b>Ofertas personalizadas</b><span>Solo si te ahorran dinero</span></div><div class="tg" data-t="Ofertas"></div></div>
+   </div>
+   <p class="note">Cada cambio queda registrado y lo puedes revisar.</p>
+  </section>
+  <section id="s4">
+   <h2>Mi casa</h2><p class="sub">Próximamente: tu casa entra en la cuenta.</p>
+   <div class="card fut"><span class="k">Siguiente paso</span><div class="big" style="font-size:24px">Termo, placas y batería</div><p style="color:#e6ddf0;font-size:14px;margin-top:6px">El mismo cerebro que carga tu coche decide cuándo calentar el agua o guardar energía.</p></div>
+   <div class="row"><div class="card"><span class="k">☀️ Placas</span><p class="sub" style="margin:4px 0 0">Simula tu tejado</p></div><div class="card"><span class="k">🔋 Batería</span><p class="sub" style="margin:4px 0 0">Guarda la luz barata</p></div></div>
+   <button class="btn" id="wait">Avísame cuando esté</button>
+  </section>
+ </div>
+ <button id="fab" aria-label="Hablar con Sole">💬</button>
+ <nav id="nav">
+  <button class="on" data-i="0"><span class="ic">🚗</span>Mi coche</button>
+  <button data-i="1"><span class="ic">🔌</span>Mi carga</button>
+  <button data-i="2"><span class="ic">📊</span>Mi mes</button>
+  <button data-i="3"><span class="ic">🔒</span>Permisos</button>
+  <button data-i="4"><span class="ic">🏠</span>Mi casa</button>
+ </nav>
+ <div id="sheet"><div id="chat"><div class="grab"></div>
+  <div class="ch"><div class="av">S</div><div><b>Sole</b><small>Asistente de Wayvolt · respuestas de demostración</small></div></div>
+  <div id="msgs"></div><div id="chips"></div></div></div>
+ <div id="toast"></div>
+</div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const track=$('#track'),navB=$$('#nav button');let cur=0;
+function vib(){navigator.vibrate&&navigator.vibrate(8)}
+function go(i){cur=i;track.scrollTo({left:i*track.clientWidth});mark(i)}
+function mark(i){navB.forEach((b,j)=>b.classList.toggle('on',j===i));anim(i)}
+navB.forEach(b=>b.onclick=()=>{vib();go(+b.dataset.i)});
+let t;track.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{const i=Math.round(track.scrollLeft/track.clientWidth);if(i!==cur){cur=i;mark(i)}},60)});
+const done={};
+function anim(i){if(done[i])return;done[i]=1;
+ if(i===0)setTimeout(()=>$$('.bar').forEach(b=>b.style.height=b.dataset.h),150);
+ if(i===1){setTimeout(()=>{$('#bt').style.width='46%';let p=0;const k=setInterval(()=>{p+=2;$('#pct').textContent=p;if(p>=46)clearInterval(k)},25)},150)}}
+const hrs=$('#hrs');[60,55,50,45,30,20,15,12,10,12,18,35,55].forEach((h,i)=>{const e=document.createElement('i');e.style.height=h+'%';if(i>=5&&i<=10)e.className='on';hrs.appendChild(e)});
+function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),1800)}
+$$('.tg').forEach(g=>g.onclick=()=>{vib();g.classList.toggle('on');toast((g.classList.contains('on')?'Permiso dado: ':'Permiso retirado: ')+g.dataset.t)});
+$('#now').onclick=()=>{vib();toast('Cargando ya · coste estimado 1,90 € (ejemplo)')};
+$('#wait').onclick=()=>{vib();toast('¡Hecho! Te avisaremos (demo)')};
+/* Sole: guion de demostración */
+const QA=[
+ ['¿Me compensa un eléctrico?','Con tus 14.200 km al año (ejemplo), cargando de noche gastarías unos 0,03 €/km frente a 0,09 € hoy: unos 850 € menos al año. Más la ayuda del certificado, que te pagamos el día de la compra.'],
+ ['¿Por qué pago 61,30 €?','Este mes cargaste 62 kWh en casa, casi todo entre la 1 y las 6, cuando la luz es más barata. Por eso tu coche te costó 20,10 € en total. El resto es la luz normal de casa.'],
+ ['¿Y si necesito salir antes?','Pulsa «Cargar ahora» o cambia la hora de salida. Siempre te dejamos al menos un 40 % de batería, pase lo que pase.'],
+ ['¿Qué hacéis con mis datos?','Solo usamos lo que autorizas en «Permisos», y puedes retirarlo con un toque. Nunca vendemos tus datos.'],
+ ['Hablar con una persona','Claro. Te paso con el equipo de atención con todo el contexto, para que no tengas que repetir nada.']];
+const msgs=$('#msgs'),chips=$('#chips');
+function add(txt,who){const m=document.createElement('div');m.className='m '+who;m.textContent=txt;msgs.appendChild(m);msgs.scrollTop=1e5;return m}
+function ask(i){vib();add(QA[i][0],'u');const ty=add('Sole está escribiendo…','s typing');setTimeout(()=>{ty.remove();add(QA[i][1],'s')},900)}
+QA.forEach((q,i)=>{const b=document.createElement('button');b.textContent=q[0];b.onclick=()=>ask(i);chips.appendChild(b)});
+let greeted=0;function openChat(i){$('#sheet').classList.add('open');if(!greeted){greeted=1;add('¡Hola! Soy Sole. Pregúntame lo que quieras sobre tu coche, tu carga o tu factura.','s')}if(i!==undefined)setTimeout(()=>ask(i),350)}
+$('#fab').onclick=()=>{vib();openChat()};
+$$('[data-ask]').forEach(b=>b.onclick=()=>openChat(+b.dataset.ask));
+$('#sheet').onclick=e=>{if(e.target.id==='sheet')$('#sheet').classList.remove('open')};
+let y0=null;$('#chat').addEventListener('touchstart',e=>{y0=e.touches[0].clientY},{passive:true});
+$('#chat').addEventListener('touchend',e=>{if(y0!==null&&e.changedTouches[0].clientY-y0>90&&msgs.scrollTop<=0)$('#sheet').classList.remove('open');y0=null});
+$('#go').onclick=()=>{vib();const d=document.documentElement;if(d.requestFullscreen&&!/iPhone|iPod/.test(navigator.userAgent))d.requestFullscreen().catch(()=>{});const i=$('#intro');i.style.opacity=0;setTimeout(()=>{i.remove();anim(0)},400)};
+document.addEventListener('gesturestart',e=>e.preventDefault());
+</script>
+</body>
+</html>
